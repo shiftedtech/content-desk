@@ -1,28 +1,30 @@
-/* Content Desk page: cycles the storyboard scenes in the hero phone and handles the pause button. */
+/* Content Desk page: plays the storyboard strip in the desk drawing, copy buttons, pause. */
 (function(){
-  var scenes=[].slice.call(document.querySelectorAll('#screen .sc'));
-  var prog=document.getElementById('prog');
+  var frames=[].slice.call(document.querySelectorAll('#strip i'));
   var btn=document.getElementById('pauseBtn');
   var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var paused=reduce, i=0, t=0, DUR=2600, last=null;
-  function show(n){scenes.forEach(function(s,k){s.classList.toggle('on',k===n)})}
-  function tick(ts){
-    if(last===null) last=ts;
-    var dt=ts-last; last=ts;
-    if(!paused){
-      t+=dt;
-      if(t>=DUR){t=0;i=(i+1)%scenes.length;show(i)}
-      if(prog) prog.style.width=((i+t/DUR)/scenes.length*100).toFixed(2)+'%';
-    }
-    requestAnimationFrame(tick);
+  var paused=reduce, k=0;
+  function step(){
+    if(paused) return;
+    frames.forEach(function(f,i){f.classList.toggle('on',i===k)});
+    k=(k+1)%frames.length;
   }
+  setInterval(step,700); step();
   function setPaused(p){
     paused=p;
     document.documentElement.classList.toggle('paused',p);
-    if(btn){btn.setAttribute('aria-pressed',p?'true':'false');btn.textContent=p?'Play animations':'Pause animations'}
+    if(btn){btn.setAttribute('aria-pressed',p?'true':'false');btn.textContent=p?'Play':'Pause'}
   }
   if(btn) btn.addEventListener('click',function(){setPaused(!paused)});
-  show(0);
   if(reduce) setPaused(true);
-  requestAnimationFrame(tick);
+
+  [].forEach.call(document.querySelectorAll('.copy'),function(b){
+    b.addEventListener('click',function(){
+      var el=document.getElementById(b.getAttribute('data-copy'));
+      var text=el?el.textContent:'';
+      function ok(){b.textContent='Copied ✓';b.classList.add('done');setTimeout(function(){b.textContent='Copy prompt';b.classList.remove('done')},1800)}
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(ok,fallback)}else fallback();
+      function fallback(){var t=document.createElement('textarea');t.value=text;document.body.appendChild(t);t.select();try{document.execCommand('copy');ok()}catch(e){}document.body.removeChild(t)}
+    });
+  });
 })();

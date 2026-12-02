@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Content Desk · shiftedtech</title>
-<meta name="description" content="An AI reel studio you run from one page. Drop in an idea, a link, photos or a poster; get a storyboard you can watch, then a finished vertical reel. Free, offline rendering. Open source.">
-<meta property="og:title" content="One idea in. A finished reel out.">
-<meta property="og:description" content="Content Desk: an open-source AI reel studio. Ideas, storyboards, Poster Alive and Photo Comic reels, rendered with free offline tools.">
+<meta name="description" content="Build your own AI reel studio with Claude. One idea in, a finished vertical reel out. Copy-paste prompts, step by step.">
+<meta property="og:title" content="Build your own AI reel studio with Claude">
+<meta property="og:description" content="One idea in. A finished reel out. The desk, how it works, and the exact prompts to build yours.">
 <meta property="og:image" content="https://shiftedtechsg.com/content-desk/img/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -24,13 +24,10 @@
     <span>content<b>desk</b></span>
   </a>
   <nav aria-label="Sections">
-    <a href="#desk">The desk</a><a href="#buttons">What it makes</a><a href="#flow">How it works</a><a href="#poster">Poster Alive</a><a href="#build">Build yours</a>
+    <a href="#makes">What it makes</a><a href="#flow">How it works</a><a href="#build">Build yours</a><a href="#poster">Poster Alive</a>
   </nav>
-  <button class="pause" id="pauseBtn" type="button" aria-pressed="false">Pause animations</button>
-  <a class="gh" href="https://github.com/shiftedtech/content-desk">
-    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.34.66.07-.52.28-.87.5-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
-    GitHub
-  </a>
+  <button class="pause" id="pauseBtn" type="button" aria-pressed="false">Pause</button>
+  <a class="navcta" href="#build">Build yours</a>
 </header>
 
 <main id="main" tabindex="-1">
@@ -38,189 +35,267 @@
 <!-- ============ HERO ============ -->
 <section class="hero">
   <div class="hero-copy">
-    <p class="kicker">Open source · by shiftedtech</p>
+    <p class="kicker">Built with Claude · by shiftedtech</p>
     <h1 class="title">One idea in.<br><span class="hl">A finished reel out.</span></h1>
-    <p class="sub">Content Desk is an AI reel studio you run from one page. Drop in an idea, a link, a few photos, a voice note or a finished poster. You watch the storyboard as pictures, change what you want, press <strong>Approve</strong>, and a 1080×1920 reel comes back with narration, captions, sound and music.</p>
+    <p class="sub">Your own AI reel studio, on one page. You can build it too, with the prompts below.</p>
     <div class="cta">
-      <a class="btn primary" href="https://github.com/shiftedtech/content-desk">Get the code</a>
-      <a class="btn ghost" href="#flow">See how it works</a>
+      <a class="btn primary" href="#build">Build yours with Claude</a>
+      <a class="btn ghost" href="#flow">How it works</a>
     </div>
-    <ul class="stats">
-      <li><b>1</b><span>page to run it all</span></li>
-      <li><b>4</b><span>kinds of reel</span></li>
-      <li><b>$0</b><span>to render: all free tools</span></li>
-    </ul>
   </div>
 
-  <figure class="phone-wrap" aria-label="A storyboard playing on a phone, scene by scene">
-    <div class="phone">
-      <div class="screen" id="screen">
-        <div class="sc on" data-i="0"><p class="lead">Your idea</p><p class="big">becomes a <em>reel</em></p><span class="cap">Your idea becomes a reel</span></div>
-        <div class="sc" data-i="1"><p class="lead">scene by scene,</p><p class="big">drawn <em>first</em></p><span class="cap">drawn first, so you see it</span></div>
-        <div class="sc" data-i="2"><div class="pieces"><i class="p1"></i><i class="p2"></i><i class="p3"></i><i class="p4"></i></div><p class="lead">posters</p><p class="big">come <em>alive</em></p><span class="cap">posters come alive</span></div>
-        <div class="sc" data-i="3"><p class="lead">then one tap</p><p class="big"><em>Post</em></p><span class="cap">then one tap: Post</span></div>
+  <!-- the desk, drawn -->
+  <figure class="deskfig" aria-label="Drawing of the Content Desk: an input box, an idea card with its storyboard frames, a voice picker and an Approve button">
+    <div class="desk">
+      <div class="chrome"><i></i><i></i><i></i><span>Content Desk · pinned in Claude</span></div>
+      <div class="dtabs"><b class="on">1 Ideas <em>2</em></b><b>2 Building</b><b>3 Post</b></div>
+      <div class="dinput"><span class="ph">Feast set too big for two? (paste idea, link…)</span><span class="chip">+ photos</span><span class="go">Find idea</span></div>
+      <div class="dcard">
+        <div class="dhead"><span class="ang">POV</span><b>Feast set too big for two?</b></div>
+        <div class="strip" id="strip"><i><u></u></i><i><u></u></i><i><u></u></i><i><u></u></i><i><u></u></i><i><u></u></i></div>
+        <div class="drow"><span class="v on">🔊 Michael</span><span class="v">🔊 Heart</span><span class="v">🔊 George</span></div>
+        <div class="drow"><span class="chg">Make scene 3 funnier…</span></div>
+        <div class="drow"><span class="ap">Approve</span><span class="dalt">Different idea</span><span class="dalt">Skip</span></div>
       </div>
-      <div class="bar"><span id="prog"></span></div>
     </div>
-    <figcaption>A storyboard plays as pictures before anything is rendered.</figcaption>
+    <span class="call c1"><b>1</b>Drop anything in</span>
+    <span class="call c2"><b>2</b>Watch the storyboard</span>
+    <span class="call c3"><b>3</b>Pick a voice</span>
+    <span class="call c4"><b>4</b>Approve</span>
   </figure>
 </section>
 
 <div class="marquee" aria-hidden="true"><div class="track">
-  <span>idea</span><i></i><span>storyboard</span><i></i><span>approve</span><i></i><span>render</span><i></i><span>post</span><i></i><span>free voice</span><i></i>
-  <span>idea</span><i></i><span>storyboard</span><i></i><span>approve</span><i></i><span>render</span><i></i><span>post</span><i></i><span>free voice</span><i></i>
+  <span>idea</span><i></i><span>storyboard</span><i></i><span>approve</span><i></i><span>render</span><i></i><span>post</span><i></i><span>built with claude</span><i></i>
+  <span>idea</span><i></i><span>storyboard</span><i></i><span>approve</span><i></i><span>render</span><i></i><span>post</span><i></i><span>built with claude</span><i></i>
 </div></div>
 
-<!-- ============ THE DESK ============ -->
-<section id="desk" class="band">
-  <div class="head">
-    <p class="num">01</p>
-    <h2>Three tabs, in the order you work</h2>
-    <p class="lede">Everything lives on one page. An idea moves left to right, and nothing gets built or posted until you press the button that says so.</p>
-  </div>
-  <div class="tabs3">
-    <article class="tabcard">
-      <p class="tabname"><span>1</span> Ideas</p>
-      <div class="mini">
-        <div class="mini-row"><b>Hook</b><span>Feast too big for two?</span></div>
-        <div class="frames"><i></i><i></i><i></i><i></i><i></i></div>
-        <div class="mini-row"><b>Voice</b><span class="pill">Michael ▸</span><span class="pill">Heart ▸</span></div>
-        <div class="mini-btn">Approve</div>
-      </div>
-      <p>The idea arrives with its scenes already drawn. Type a change ("make scene 3 funnier"), pick a narrator from voice samples, or swap in your own voice note.</p>
+<!-- ============ WHAT IT MAKES ============ -->
+<section id="makes" class="band">
+  <div class="head"><p class="num">01</p><h2>What it makes</h2></div>
+  <div class="makes">
+    <article class="mk">
+      <div class="art art-idea" aria-hidden="true"><div class="bulb"></div><div class="lines"><i></i><i></i><i></i></div></div>
+      <h3>Reel ideas</h3><p>Hook, story, caption, hashtags.</p>
     </article>
-    <article class="tabcard">
-      <p class="tabname"><span>2</span> Building</p>
-      <div class="mini">
-        <div class="mini-row"><b>Status</b><span>Rendering the video…</span></div>
-        <div class="meter"><span></span></div>
-        <div class="vid"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></div>
+    <article class="mk">
+      <div class="art art-phone" aria-hidden="true">
+        <div class="ph"><p class="l">your idea</p><p class="b">becomes a <em>reel</em></p><span class="c">captions + voice</span></div>
       </div>
-      <p>The agent builds in the cloud and reports each stage in plain words. When it's done, the reel plays right there on the desk.</p>
+      <h3>Storyboard reels</h3><p>Kinetic text, your photos, AI voice.</p>
     </article>
-    <article class="tabcard">
-      <p class="tabname"><span>3</span> Post</p>
-      <div class="mini">
-        <div class="mini-row"><b>Caption</b><span>ready, edit if you like</span></div>
-        <div class="ticks"><span>✓ Instagram</span><span>✓ Facebook</span><span>✓ YouTube</span><span>✓ TikTok</span></div>
-        <div class="mini-btn">Post</div>
+    <article class="mk dark">
+      <div class="art art-poster" aria-hidden="true">
+        <div class="pp"><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i></div>
       </div>
-      <p>Tick the platforms and press Post. It goes out only where you ticked, with the caption you approved, and the links come back to the desk.</p>
+      <h3>Poster Alive</h3><p>A flat poster, cut up and animated.</p>
     </article>
-  </div>
-</section>
-
-<!-- ============ BUTTONS ============ -->
-<section id="buttons" class="band alt">
-  <div class="head">
-    <p class="num">02</p>
-    <h2>What it makes</h2>
-    <p class="lede">Each button starts one job. The agent stays inside what you gave it: your facts, your wording, your media. One strong idea beats several average ones.</p>
-  </div>
-  <div class="grid5">
-    <article class="card"><p class="tag">Find · Develop</p><h3>A reel idea</h3><p>Hook, angle, story, caption and hashtags from your one input. Leave the input empty and it picks a fresh story from the last 72 hours of tech news instead.</p></article>
-    <article class="card"><p class="tag">Approve</p><h3>A storyboard reel</h3><p>Kinetic text where the key word lands big, your photos and clips placed in scenes, an optional avatar, and AI narration or your own recording.</p></article>
-    <article class="card hot"><p class="tag">Bring poster alive</p><h3>Poster Alive</h3><p>A flat poster cut into its own pieces (logo, title, price, photo, contact) and rebuilt as a story where each piece enters on the word that names it.</p></article>
-    <article class="card"><p class="tag">Comic reel</p><h3>Photo Comic</h3><p>A person cut out of a photo, redrawn as a flat-colour comic sticker, dropped onto a comic version of another photo, with speech bubbles and props.</p></article>
-    <article class="card"><p class="tag">Post</p><h3>Published</h3><p>Instagram Reels, Facebook, YouTube Shorts and TikTok, through your own connected accounts. Nothing is posted without your tap.</p></article>
+    <article class="mk">
+      <div class="art art-comic" aria-hidden="true">
+        <div class="bubble">Drink your water!</div>
+        <svg viewBox="0 0 100 110"><circle cx="50" cy="34" r="22"/><path d="M14 108c2-30 18-46 36-46s34 16 36 46z"/></svg>
+      </div>
+      <h3>Comic reels</h3><p>A person cut out, drawn as a comic.</p>
+    </article>
+    <article class="mk">
+      <div class="art art-post" aria-hidden="true">
+        <span>IG</span><span>FB</span><span>YT</span><span>TT</span>
+      </div>
+      <h3>One-tap post</h3><p>Only where you tick. Only when you tap.</p>
+    </article>
   </div>
 </section>
 
 <!-- ============ FLOW ============ -->
-<section id="flow" class="band">
-  <div class="head">
-    <p class="num">03</p>
-    <h2>How it works</h2>
-    <p class="lede">The page never renders video itself. A button writes a job; a scheduled AI agent picks it up, builds in a cloud sandbox, and hands the result back.</p>
+<section id="flow" class="band alt">
+  <div class="head"><p class="num">02</p><h2>How it works</h2><p class="lede">You tap. Claude builds. The reel comes back to your desk.</p></div>
+  <ol class="flow">
+    <li><span class="ico"><svg viewBox="0 0 24 24"><path d="M5 3l14 8-6 1.5L10 19z"/></svg></span><b>You tap</b><small>a button on the desk</small></li>
+    <li><span class="ico"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="7" ry="2.8"/><path d="M5 5.5v6c0 1.5 3 2.8 7 2.8s7-1.3 7-2.8v-6M5 11.5v6c0 1.5 3 2.8 7 2.8s7-1.3 7-2.8v-6"/></svg></span><b>A job is saved</b><small>in the desk's database</small></li>
+    <li class="acc"><span class="ico"><svg viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="12" rx="3"/><circle cx="9.5" cy="13" r="1.6"/><circle cx="14.5" cy="13" r="1.6"/><path d="M12 7V3.5M9 3.5h6"/></svg></span><b>Claude agent wakes</b><small>a scheduled task</small></li>
+    <li><span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M10 9v4l3.5-2z"/><path d="M8 21h8"/></svg></span><b>It renders</b><small>voice · frames · music</small></li>
+    <li><span class="ico"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></svg></span><b>Reel is back</b><small>watch, then Post</small></li>
+  </ol>
+  <div class="free">
+    <p>Rendering is <b>free</b>:</p>
+    <span>Kokoro voice</span><span>Chromium frames</span><span>ffmpeg</span><span>OpenCV</span><span>Real-ESRGAN</span><span>Whisper</span>
   </div>
-  <div class="flow">
-    <svg viewBox="0 0 1000 300" role="img" aria-label="Flow: you press a button on the desk page, a job is written to the page database, the agent reads the job and downloads the kit, it renders in a sandbox, the reel is uploaded back to the desk, and it is posted only when you press Post.">
-      <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" class="ahf"/></marker></defs>
-      <g class="node"><rect x="10" y="95" width="170" height="110" rx="18"/><text x="95" y="140" class="t1">Desk page</text><text x="95" y="166" class="t2">you press a button</text></g>
-      <g class="node"><rect x="225" y="95" width="170" height="110" rx="18"/><text x="310" y="140" class="t1">Job</text><text x="310" y="166" class="t2">saved in the page's DB</text></g>
-      <g class="node acc"><rect x="440" y="95" width="170" height="110" rx="18"/><text x="525" y="140" class="t1">Agent</text><text x="525" y="166" class="t2">reads job, gets kit</text></g>
-      <g class="node"><rect x="655" y="95" width="170" height="110" rx="18"/><text x="740" y="140" class="t1">Sandbox</text><text x="740" y="166" class="t2">voice · frames · mix</text></g>
-      <g class="node"><rect x="870" y="95" width="120" height="110" rx="18"/><text x="930" y="140" class="t1">Reel</text><text x="930" y="166" class="t2">back on desk</text></g>
-      <path class="ln" d="M180 150 H221" marker-end="url(#ah)"/>
-      <path class="ln" d="M395 150 H436" marker-end="url(#ah)"/>
-      <path class="ln" d="M610 150 H651" marker-end="url(#ah)"/>
-      <path class="ln" d="M825 150 H866" marker-end="url(#ah)"/>
-      <path class="ln dash" d="M930 205 V255 H95 V209" marker-end="url(#ah)"/>
-      <text x="512" y="282" class="t2">status updates flow back to the desk at every stage</text>
-      <text x="525" y="60" class="t2">a scheduled task, fired by the page</text>
-      <path class="ln dash" d="M525 68 V91" marker-end="url(#ah)"/>
-    </svg>
-  </div>
-  <div class="cols3">
-    <div><h3>Rendering is deterministic</h3><p>Every scene is a pure function of time. A headless Chromium screenshots each frame at 30 fps and ffmpeg stitches them, so a preview frame and the final video always match.</p></div>
-    <div><h3>Narration drives timing</h3><p>The voice is generated first. Its word timings decide when each piece enters, when captions highlight, and how long each scene lasts.</p></div>
-    <div><h3>It checks its own work</h3><p>After a build the agent reads a contact sheet of frames and the thumbnail, fixes only clear breakage, and lists any narration line that isn't on your poster.</p></div>
-  </div>
-</section>
-
-<!-- ============ POSTER ALIVE ============ -->
-<section id="poster" class="band alt">
-  <div class="head">
-    <p class="num">04</p>
-    <h2>Poster Alive, up close</h2>
-    <p class="lede">A slow zoom over a flyer is not a reel. Poster Alive cuts the poster's own artwork apart and lets each piece make an entrance.</p>
-  </div>
-  <div class="pa">
-    <ol class="steps">
-      <li><b>Sharpen.</b> Small posters are upscaled 4× (Real-ESRGAN on CPU) so the cut pieces stay crisp.</li>
-      <li><b>Cut.</b> Logo, mascot, title, price, photo and contact bar become separate transparent pieces. The cutting method depends on what each sits on.</li>
-      <li><b>Plan.</b> A <code>plan.json</code> tells the story from the poster's own facts: hook, brand, offer, proof, how to act, then the full poster.</li>
-      <li><b>You choose.</b> The Poster Studio shows every piece and a live preview of every scene. Pick each entrance (drop, slam, spin, wipe…), edit the words, pick the voice.</li>
-      <li><b>Build exactly that.</b> The same animation file runs in the studio preview and in the final render, so what you approved is what you get.</li>
-    </ol>
-<pre class="code" aria-label="Example plan item"><code>{"name": "price",
- "lines": [{"say": "All of this for twenty dollars.",
-            "cap": "All of this for $20."}],
- "items": [{"piece": "price", "line": 0, "word": 4,
-            "x": 540, "y": 830, "s": 3.4,
-            "enter": "slam"}]}</code></pre>
-  </div>
-  <p class="note">The price piece slams in on the fourth word, "$20", while the voice says "twenty dollars".</p>
 </section>
 
 <!-- ============ BUILD ============ -->
 <section id="build" class="band">
-  <div class="head">
-    <p class="num">05</p>
-    <h2>Build your own</h2>
-    <p class="lede">The repo shares the machinery only. No accounts, no keys, no content and no style. Bring your own ideas, voice and look.</p>
+  <div class="head"><p class="num">03</p><h2>Build yours with Claude</h2><p class="lede">You don't write code. You paste these prompts into Claude, one at a time, in the same chat.</p></div>
+
+  <div class="need">
+    <div class="needcard">
+      <p class="needh">You need</p>
+      <ul class="ticks">
+        <li><b>Claude</b> on a paid plan (claude.ai) that has artifacts, scheduled tasks and connectors</li>
+        <li><b>A desktop browser</b> for setup. After that, your phone is fine</li>
+        <li><b>Optional:</b> Composio (Instagram, Facebook, YouTube) and Higgsfield (TikTok) to auto-post</li>
+      </ul>
+    </div>
+    <div class="needcard warn">
+      <p class="needh">Don't forget</p>
+      <ul class="ticks">
+        <li><b>Pin</b> the desk to your Claude sidebar so you always find it</li>
+        <li>Set the agent task to <b>Automatically approve</b>, or every run stops and waits</li>
+        <li><b>Never paste passwords or API keys</b> into a prompt. Connect apps through connectors</li>
+        <li>Play every reel <b>once with sound</b> before you post</li>
+      </ul>
+    </div>
   </div>
-  <ol class="build">
-    <li><span>1</span><div><h3>Publish the desk</h3><p>Publish <code>desk/index.html</code> as a page with a small database and file storage, and put the other <code>desk/</code> files beside it. The agent downloads its kits from there.</p></div></li>
-    <li><span>2</span><div><h3>Create the agent</h3><p>Fill in every <code>&lt;PLACEHOLDER&gt;</code> in <code>agent/desk-agent-prompt.md</code> and save it as a scheduled task. Put the task's ID into the desk page.</p></div></li>
-    <li><span>3</span><div><h3>Add your look</h3><p>Your channel name, handle and colours in the page, and your own avatar poses in <code>desk/av/</code>, or turn the avatar off.</p></div></li>
-    <li><span>4</span><div><h3>Connect posting</h3><p>Optional. Connect Instagram, Facebook and YouTube (via Composio) and TikTok (via Higgsfield) through their own sign-ins. Nothing is stored in the code.</p></div></li>
+
+  <ol class="steps">
+    <li class="step">
+      <div class="sart" aria-hidden="true"><div class="mini-desk"><i></i><i></i><i></i><b></b><b></b><b></b></div></div>
+      <div class="sbody">
+        <p class="sn">Step 1</p>
+        <h3>Make the desk page</h3>
+        <p>Claude builds the page with three tabs and its own small database, publishes it, and pins it.</p>
+        <details><summary>Show prompt</summary>
+<pre class="prompt" id="p1">Build me a "Content Desk": a published artifact page with a shared database, and pin it to my sidebar. It is where I turn ONE input into a short vertical reel (1080x1920) for Instagram, TikTok, Facebook and YouTube.
+
+LAYOUT (dark studio look, big tap targets, works on my phone)
+- Top: one input box for an idea, a link or pasted text, and an "Add media" button for photos, clips and voice notes (save files to the artifact's file storage; split any video over 19 MB into parts and keep the part ids in order).
+- Three tabs: 1 Ideas, 2 Building, 3 Post, each with a count.
+
+DATABASE COLLECTIONS
+- projects: one per input {createdAt, query, media[], narrator (voice number, default 16), title, summary}
+- ideas: {projectId, title, hook, angle, story, why, caption, storyboard, status: new|approved|made|ready|posted|skipped, video, thumbnail, posted}
+- jobs: one per button press {type, state: queued|working|done|failed, message, plus the fields of that job}
+
+IDEAS TAB: each idea card shows the hook, the angle, and its storyboard drawn as small 9:16 scene pictures I can play like a slideshow, a box "type a change", a narrator picker with sample play buttons (Kokoro voices: 16 Michael, 17 Onyx, 18 Puck, 15 Liam, 26 George, 3 Heart, 9 Sarah), and the buttons Approve, A different idea, Skip.
+BUILDING TAB: live progress from the job's message, then the finished video with Accept (status ready) and Rebuild.
+POST TAB: caption editor, ticks for Instagram, Facebook, YouTube, TikTok, and a Post button.
+
+BUTTONS: every button writes a job doc with state "queued", then fires my scheduled task "Desk Agent" with the job JSON (the page needs the capability to fire a scheduled task). Show the job's message under the button while it runs. Leave a settings field where I paste the task ID.</pre>
+          <button class="copy" data-copy="p1" type="button">Copy prompt</button>
+        </details>
+      </div>
+    </li>
+
+    <li class="step">
+      <div class="sart" aria-hidden="true"><div class="mini-bot"><span></span><i></i><i></i></div></div>
+      <div class="sbody">
+        <p class="sn">Step 2</p>
+        <h3>Create the agent</h3>
+        <p>A scheduled task that only wakes when the desk calls it. It reads the job and does the work.</p>
+        <details><summary>Show prompt</summary>
+<pre class="prompt" id="p2">Create a scheduled task called "Desk Agent" that runs in the cloud, has no repeating schedule (my desk fires it), and use this as its prompt:
+
+---
+You are the Desk Agent for my reel account [YOUR HANDLE] ([ONE LINE ABOUT YOUR CHANNEL AND AUDIENCE]). You are started by buttons on my Content Desk: [PASTE YOUR DESK LINK]. The job is in the JSON after this prompt; if none came, do the oldest job in "jobs" with state "queued".
+First set jobs/<jobId> to {state:"working", message:"<what you are doing>"}; at the end {state:"done"} or {state:"failed", message:"<plain reason and what I can do>"}. Keep messages short and plain. Always pin writes with the version you read. Never redo a job that is already done.
+JOB "find": develop ONE strong reel idea from my input only (my facts, my wording). Pick the best angle (story, how-to, myth vs truth, mistakes, before/after, POV, hot take, quick tip, mini ad). Write it to ideas with title, hook (under 9 words), angle, story (3-4 sentences), why, caption (hook first line, takeaways, a question, 5-8 hashtags). If I gave media, look at it first and note what each item shows. If the input is empty, find a fresh story from the last 72 hours instead and open a real source.
+JOB "develop": a new idea from the same input with an angle and hook none of its ideas use; follow my note exactly.
+JOB "video": build the reel from the idea's storyboard with the desk's video kit, in my chosen narrator voice, check a contact sheet of frames, upload reel.mp4 (under 20 MB) and thumbnail.jpg to the desk's file storage, set the idea to "made". Never post in this job.
+JOB "post": post only to the platforms I ticked, with the stored caption, then save each post link on the idea and set it to "posted". If one platform fails, still do the others and say which failed.
+Finish with a short message: what you did and anything I must do.
+---
+
+Then set this task to "Automatically approve" so its runs don't stop to ask, and tell me its task ID.</pre>
+          <button class="copy" data-copy="p2" type="button">Copy prompt</button>
+        </details>
+      </div>
+    </li>
+
+    <li class="step">
+      <div class="sart" aria-hidden="true"><div class="mini-link"><i></i><span>⚡</span><i></i></div></div>
+      <div class="sbody">
+        <p class="sn">Step 3</p>
+        <h3>Connect the two</h3>
+        <p>Paste the task ID into the desk, then press a button to test.</p>
+        <details><summary>Show prompt</summary>
+<pre class="prompt" id="p3">Put the Desk Agent task ID [PASTE ID] into my Content Desk settings and republish it. Then type "3 free AI tools for small business owners" in the desk, press Find idea, and watch the job until it says done. If it fails, read the job message, fix the cause, and try again.</pre>
+          <button class="copy" data-copy="p3" type="button">Copy prompt</button>
+        </details>
+      </div>
+    </li>
+
+    <li class="step">
+      <div class="sart" aria-hidden="true"><div class="mini-film"><i></i><i></i><i></i><i></i></div></div>
+      <div class="sbody">
+        <p class="sn">Step 4</p>
+        <h3>Add the reel builder</h3>
+        <p>The free video kit the agent downloads every time it builds.</p>
+        <details><summary>Show prompt</summary>
+<pre class="prompt" id="p4">Add a reel builder kit to my Content Desk, published as files next to the page so the Desk Agent can download them:
+- scenes.js + video.html: draws every storyboard scene at 1080x1920 as a pure function of time (kinetic text where the starred word lands big and glows, photo and clip scenes, cards, a thumbnail). The desk's Ideas tab uses the same file to draw the scene pictures, so the preview matches the video.
+- render.js: opens video.html in headless Chromium (Playwright) and screenshots every frame at 30 fps.
+- build_audio.py: narration with the free offline Kokoro voice (sherpa-onnx), word timings for the captions, light music and sound effects. If the project has my own voice note, use it instead. Print any words the voice cannot say as "unsayable:".
+- make.sh: installs fonts and the voice on first run, then builds reel.mp4 and thumbnail.jpg with ffmpeg.
+Keep content between y=220 and y=1400 (captions at about 1450, app buttons cover below 1600). Then update the Desk Agent's "video" job to use this kit, and build one test reel from my latest idea.</pre>
+          <button class="copy" data-copy="p4" type="button">Copy prompt</button>
+        </details>
+      </div>
+    </li>
+
+    <li class="step">
+      <div class="sart" aria-hidden="true"><div class="mini-poster"><i></i><i></i><i></i><i></i></div></div>
+      <div class="sbody">
+        <p class="sn">Step 5 · optional</p>
+        <h3>Add Poster Alive</h3>
+        <p>Turn any flyer into a story reel. You pick each piece's move first.</p>
+        <details><summary>Show prompt</summary>
+<pre class="prompt" id="p5">Add "Bring poster alive" to my Content Desk.
+Kit (published next to the page): upscale.py (Real-ESRGAN x4 on CPU for small posters), cutlib.py (cut a poster into transparent pieces: logo, title, price, photo, icons, contact bar; dark art on light uses a flood-fill mask, photos on flat colour use a colour test, round badges use a circle), auto.js (animates a plan.json: each piece enters on the word that names it, with drop, slam, left, right, rise, spin, pop, zoom, fade or wipe), fromplan.py, vo.py, audio.py, render.js, make.sh.
+Two jobs:
+1) "cut": upscale, cut the pieces, write plan.json (hook, brand, offer, proof, how to act, then the full poster again), using ONLY the poster's own facts with exact prices, dates and contacts. Upload the pieces. Don't render.
+2) "poster": build exactly the plan I approved.
+On the desk, a poster idea opens a Poster Studio instead of the storyboard: every cut piece, a live preview of every scene (running the same auto.js), a dropdown for each piece's entrance, editable lines, the voice picker, and a Build button.</pre>
+          <button class="copy" data-copy="p5" type="button">Copy prompt</button>
+        </details>
+      </div>
+    </li>
+
+    <li class="step">
+      <div class="sart" aria-hidden="true"><div class="mini-send"><span>IG</span><span>FB</span><span>YT</span><span>TT</span></div></div>
+      <div class="sbody">
+        <p class="sn">Step 6 · optional</p>
+        <h3>Turn on posting</h3>
+        <p>Connect your accounts through connectors, never with keys in a prompt.</p>
+        <details><summary>Show prompt</summary>
+<pre class="prompt" id="p6">Help me connect posting for my Content Desk. Use the Composio connector for Instagram (Reels), my Facebook business Page (not my personal profile) and YouTube (Shorts), and the Higgsfield connector for TikTok. Walk me through each sign-in, then look up my account and page IDs yourself and add them to the Desk Agent's "post" job. YouTube: upload once only, title ending in #Shorts, and check my latest videos before any retry so it never posts twice. TikTok: prepare the post and leave the final confirm to me. Then post my latest finished reel to Instagram only as a test.</pre>
+          <button class="copy" data-copy="p6" type="button">Copy prompt</button>
+        </details>
+      </div>
+    </li>
   </ol>
-  <div class="stack">
-    <p class="stack-h">The free stack underneath</p>
-    <ul>
-      <li><b>Kokoro</b><span>offline text-to-speech</span></li>
-      <li><b>Playwright + Chromium</b><span>frame rendering</span></li>
-      <li><b>ffmpeg</b><span>video and audio</span></li>
-      <li><b>OpenCV</b><span>cut-outs and comic art</span></li>
-      <li><b>Real-ESRGAN</b><span>upscaling</span></li>
-      <li><b>Whisper (sherpa-onnx)</b><span>reads your voice notes</span></li>
-    </ul>
+  <p class="foot-note">The first build takes longer: it downloads the voice and render tools once. After that a reel takes about 3 to 8 minutes.</p>
+</section>
+
+<!-- ============ POSTER ALIVE ============ -->
+<section id="poster" class="band dark">
+  <div class="head"><p class="num">04</p><h2>Poster Alive, up close</h2><p class="lede">Not a slow zoom. Every piece makes its own entrance.</p></div>
+  <div class="pa">
+    <div class="pa-poster" aria-label="A poster made of four pieces">
+      <i class="logo"></i><i class="ttl"></i><i class="photo"></i><i class="price">$20</i>
+    </div>
+    <div class="pa-arrow" aria-hidden="true">
+      <span>Sharpen</span><span>Cut</span><span>Plan</span><span>You pick moves</span>
+      <svg viewBox="0 0 60 20"><path d="M2 10h52M46 3l8 7-8 7"/></svg>
+    </div>
+    <div class="pa-phone" aria-label="The same pieces entering a phone screen one by one">
+      <div class="scr">
+        <i class="logo"><em>drop</em></i><i class="ttl"><em>slam</em></i><i class="photo"><em>slide</em></i><i class="price">$20<em>spin</em></i>
+      </div>
+    </div>
   </div>
 </section>
 
 <section class="band end">
-  <h2>Make the desk yours.</h2>
+  <h2>Your idea. Your desk.</h2>
   <div class="cta">
-    <a class="btn primary" href="https://github.com/shiftedtech/content-desk">Get the code on GitHub</a>
+    <a class="btn primary" href="#build">Start with step 1</a>
     <a class="btn ghost" href="https://shiftedtechsg.com/">More things I've built</a>
   </div>
 </section>
 </main>
 
 <footer class="foot">
-  <span>Made by shiftedtech (Career Shift Tech Guy). No cookies, no tracking.</span>
-  <span>The AI narration is a free synthetic voice; always play a reel once with sound before posting. Platform names belong to their owners.</span>
+  <span>Made by shiftedtech (Career Shift Tech Guy) with Claude. No cookies, no tracking.</span>
+  <span>The narration is a free AI voice. Platform names belong to their owners.</span>
 </footer>
 
 <script src="app.js"></script>
